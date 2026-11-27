@@ -1,0 +1,13 @@
+const{test, expect}=require("@playwright/test")
+test('UI Menu testing',async function ({page}) { 
+    await page.goto('https://the-internet.herokuapp.com/')
+    await page.getByText('JQuery UI Menus').click()
+    const Enable=await page.getByText('Enabled').hover()
+    await page.waitForTimeout(4000)
+     await expect(page.getByRole("menuitem",{name:'Back to JQuery UI'})).toBeVisible()
+    await expect(page.getByRole("menuitem",{name:'Downloads'})).toBeVisible()
+    await page.getByRole("menuitem",{name:'Downloads'}).hover()
+    await expect(page.getByRole("menuitem",{name:'PDF'})).toBeVisible()
+    await expect(page.getByRole("menuitem",{name:'CSV'})).toBeVisible()
+    await expect(page.getByRole("menuitem",{name:'Excel'})).toBeVisible()
+})

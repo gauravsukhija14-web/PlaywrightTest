@@ -1,0 +1,13 @@
+const {expect, test} =require('@playwright/test')
+test("Login test",async function({page}){
+await page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login")
+await page.locator("input[placeholder='Username']").fill("Admin")
+await page.locator("input[placeholder='Password']").fill("admin123")
+await page.locator("//button[normalize-space()='Login']").click()
+await page.waitForTimeout(5000)
+await expect(page).toHaveTitle("OrangeHRM")
+await page.getByAltText("profile picture").first().click()
+await page.getByText("Logout").click()
+await page.waitForTimeout(5000)
+await expect(page).toHaveURL("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login")
+})
